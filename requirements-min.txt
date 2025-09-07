@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+pydantic>=2
+pydantic-settings>=2
+numpy
+pandas
+scikit-learn
+sqlmodel
+aiosqlite
+python-dotenv
+httpx
+rapidfuzz
+python-multipart
+loguru
+pytest
+xgboost

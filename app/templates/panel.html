@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white rounded-2xl shadow p-6">
+  <h2 class="text-lg font-semibold mb-4">Panel médico</h2>
+
+  {% if not state or not state.get('session_id') %}
+    <div class="p-4 bg-yellow-50 border rounded-lg">
+      No hay datos exportados para la sesión <code>{{ session_id }}</code> aún.
+      <div class="text-sm text-slate-600 mt-2">Completá el cuestionario del paciente y luego vuelve aquí automáticamente.</div>
+    </div>
+  {% else %}
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <h3 class="font-medium mb-2">Paciente</h3>
+        <div class="text-sm">Edad: {{ state.get('patient', {}).get('age') or '—' }}</div>
+        <div class="text-sm">Motivo: {{ state.get('chief_complaint') or '—' }}</div>
+      </div>
+      <div>
+        <h3 class="font-medium mb-2">Características derivadas</h3>
+        <pre class="bg-slate-50 p-3 rounded-lg text-xs overflow-auto">{{ state.get('derived_features') | tojson(indent=2) }}</pre>
+      </div>
+      <div class="md:col-span-2">
+        <h3 class="font-medium mb-2">Respuestas</h3>
+        <pre class="bg-slate-50 p-3 rounded-lg text-xs overflow-auto">{{ state.get('answers') | tojson(indent=2) }}</pre>
+      </div>
+      <div class="md:col-span-2">
+        <h3 class="font-medium mb-2">Export JSON (redaccionado)</h3>
+        <a class="text-blue-600 underline" href="/export/{{ session_id }}?format=json" target="_blank">Ver JSON</a>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
